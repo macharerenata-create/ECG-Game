@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ECG Learning & Quiz</title>
+<style>
+body { font-family: Arial, sans-serif; background-color:#111; color:#eee; }
+nav { margin-bottom: 20px; }
+button { margin: 5px; padding: 10px; font-size: 14px; }
+section { display:none; }
+section.active { display:block; }
+img { max-width: 800px; height: auto; border:2px solid #eee; }
+.correct {background-color: #4caf50;}
+.wrong {background-color: #f44336;}
+#progress-bar {transition:0.5s;}
+</style>
+</head>
+<body>
+<nav>
+<button onclick="show('learn')">Learning</button>
+<button onclick="show('game')">Game</button>
+</nav>
+<section id="learn" class="active">
+<h2>ECG Learning</h2>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Sinus Rhythm (72 bpm)</h3>
+<img src="images/sinus_rhythm.png">
+<audio controls>
+<source src="sounds/sinus_rhythm.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Normal sinus rhythm is characterized by a regular rhythm originating from the sinoatrial node, with a heart rate between 60-100 bpm. It represents a healthy, normally functioning heart.</p>
+<p><b>Patient:</b> A healthy adult with no symptoms.</p>
+<p><b>Treatment:</b> No treatment required.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Sinus Bradycardia (54 bpm)</h3>
+<img src="images/sinus_bradycardia.png">
+<audio controls>
+<source src="sounds/sinus_bradycardia.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Sinus bradycardia is a slow heart rhythm under 60 bpm, originating from the sinoatrial node. It may be normal in athletes but can cause dizziness or fatigue in other adults.</p>
+<p><b>Patient:</b> Adult experiencing occasional dizziness or fatigue.</p>
+<p><b>Treatment:</b> If symptomatic, consider medical evaluation or pacemaker implantation.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Sinus Tachycardia (138 bpm)</h3>
+<img src="images/sinus_tachycardia.png">
+<audio controls>
+<source src="sounds/sinus_tachycardia.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Sinus tachycardia is a fast heart rhythm over 100 bpm originating from the sinoatrial node. It can occur due to fever, stress, or underlying medical conditions.</p>
+<p><b>Patient:</b> Adult experiencing palpitations or rapid heartbeat.</p>
+<p><b>Treatment:</b> Address underlying cause, lifestyle adjustments, or medications if needed.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Sinus Arrythmia (78 bpm)</h3>
+<img src="images/sinus_arrythmia.png">
+<audio controls>
+<source src="sounds/sinus_arrythmia.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Sinus arrhythmia is a natural variation in heart rate during the breathing cycle. The rhythm is irregular but generally benign.</p>
+<p><b>Patient:</b> Healthy child or adult with minor heart rate variations.</p>
+<p><b>Treatment:</b> No treatment required.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Sinus Exit Block (48 bpm)</h3>
+<img src="images/sinus_exit_block.png">
+<audio controls>
+<source src="sounds/sinus_exit_block.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Sinus exit block occurs when impulses from the SA node are delayed or blocked, causing intermittent pauses. Patients may experience dizziness.</p>
+<p><b>Patient:</b> Adult with occasional lightheadedness.</p>
+<p><b>Treatment:</b> Observation or pacemaker if symptomatic.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Sinus Arrest (54 bpm)</h3>
+<img src="images/sinus_arrest.png">
+<audio controls>
+<source src="sounds/sinus_arrest.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Sinus arrest is a prolonged pause due to the failure of the SA node to initiate an impulse. It can lead to syncope or dizziness.</p>
+<p><b>Patient:</b> Adult experiencing fainting episodes.</p>
+<p><b>Treatment:</b> Pacemaker implantation may be necessary.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>NSR with PAC (84 bpm)</h3>
+<img src="images/nsr_with_pac.png">
+<audio controls>
+<source src="sounds/nsr_with_pac.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Normal sinus rhythm with premature atrial contractions (PACs) shows occasional early beats originating from the atria. Often asymptomatic.</p>
+<p><b>Patient:</b> Adult with occasional palpitations.</p>
+<p><b>Treatment:</b> Usually no treatment required.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>SVT (180 bpm)</h3>
+<img src="images/svt.png">
+<audio controls>
+<source src="sounds/svt.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Supraventricular tachycardia (SVT) is a rapid, regular heart rhythm originating above the ventricles. It can cause palpitations and shortness of breath.</p>
+<p><b>Patient:</b> Young adult with sudden rapid heartbeat episodes.</p>
+<p><b>Treatment:</b> Vagal maneuvers, medications, or cardioversion.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Atrial Fibrillation (90 bpm)</h3>
+<img src="images/atrial_fibrillation.png">
+<audio controls>
+<source src="sounds/atrial_fibrillation.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Atrial fibrillation is an irregular, often rapid atrial rhythm. It increases stroke risk and may present with palpitations, fatigue, or dyspnea.</p>
+<p><b>Patient:</b> Adult experiencing irregular heartbeat and fatigue.</p>
+<p><b>Treatment:</b> Rate/rhythm control, anticoagulation, lifestyle modification.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Atrial Flutter (75 bpm)</h3>
+<img src="images/atrial_flutter.png">
+<audio controls>
+<source src="sounds/atrial_flutter.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Atrial flutter is a regular, fast atrial rhythm with sawtooth waves. It can lead to palpitations and risk of stroke.</p>
+<p><b>Patient:</b> Adult with palpitations and rapid atrial rate.</p>
+<p><b>Treatment:</b> Rate control, anticoagulation, cardioversion if needed.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Paced Atrial (60 bpm)</h3>
+<img src="images/paced_atrial.png">
+<audio controls>
+<source src="sounds/paced_atrial.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Atrial-paced rhythm shows spikes before atrial depolarization, indicating a functioning atrial pacemaker.</p>
+<p><b>Patient:</b> Patient with implanted atrial pacemaker.</p>
+<p><b>Treatment:</b> Regular pacemaker monitoring.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>NSR with 1° AVB (74 bpm)</h3>
+<img src="images/nsr_with_1deg_avb.png">
+<audio controls>
+<source src="sounds/nsr_with_1deg_avb.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> First-degree atrioventricular block shows a prolonged PR interval with otherwise normal rhythm. Usually asymptomatic.</p>
+<p><b>Patient:</b> Adult with occasional ECG check.</p>
+<p><b>Treatment:</b> Typically no treatment required.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>2° AVB Type I (48 bpm)</h3>
+<img src="images/2deg_avb_type_i.png">
+<audio controls>
+<source src="sounds/2deg_avb_type_i.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Mobitz Type I (Wenckebach) shows progressive PR interval prolongation until a beat is dropped. May cause lightheadedness.</p>
+<p><b>Patient:</b> Adult experiencing mild dizziness occasionally.</p>
+<p><b>Treatment:</b> Monitor; pacemaker if symptomatic.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>2° AVB Type II (60 bpm)</h3>
+<img src="images/2deg_avb_type_ii.png">
+<audio controls>
+<source src="sounds/2deg_avb_type_ii.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Mobitz Type II AV block has dropped beats with constant PR interval. Can cause syncope and is potentially dangerous.</p>
+<p><b>Patient:</b> Adult with fainting episodes.</p>
+<p><b>Treatment:</b> Permanent pacemaker recommended.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>2° AVB 2:1 (38 bpm)</h3>
+<img src="images/2deg_avb_2:1.png">
+<audio controls>
+<source src="sounds/2deg_avb_2:1.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Second-degree AV block with 2:1 conduction shows one conducted beat for every two atrial impulses.</p>
+<p><b>Patient:</b> Adult with occasional dizziness.</p>
+<p><b>Treatment:</b> Evaluate need for pacemaker.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>3° AV Block (36 bpm)</h3>
+<img src="images/3deg_av_block.png">
+<audio controls>
+<source src="sounds/3deg_av_block.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Complete heart block shows no conduction between atria and ventricles. Can lead to fatigue, syncope, and requires urgent treatment.</p>
+<p><b>Patient:</b> Adult with severe fatigue or syncope.</p>
+<p><b>Treatment:</b> Immediate pacemaker implantation.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>NSR with PJC (84 bpm)</h3>
+<img src="images/nsr_with_pjc.png">
+<audio controls>
+<source src="sounds/nsr_with_pjc.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Normal sinus rhythm with premature junctional contractions shows early beats from the AV junction. Usually benign.</p>
+<p><b>Patient:</b> Adult with occasional palpitations.</p>
+<p><b>Treatment:</b> No treatment required if asymptomatic.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Junctional Rhythm (48 bpm)</h3>
+<img src="images/junctional_rhythm.png">
+<audio controls>
+<source src="sounds/junctional_rhythm.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Junctional rhythm originates from the AV node, typically at 40-60 bpm, often seen with SA node dysfunction.</p>
+<p><b>Patient:</b> Adult with slow but regular heartbeat.</p>
+<p><b>Treatment:</b> Treatment only if symptomatic.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Accel Junctional (82 bpm)</h3>
+<img src="images/accel_junctional.png">
+<audio controls>
+<source src="sounds/accel_junctional.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Accelerated junctional rhythm is a faster AV node rhythm, sometimes due to drug effects or ischemia.</p>
+<p><b>Patient:</b> Adult with palpitations or mild tachycardia.</p>
+<p><b>Treatment:</b> Address underlying cause.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Junctional Tachy (186 bpm)</h3>
+<img src="images/junctional_tachy.png">
+<audio controls>
+<source src="sounds/junctional_tachy.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Junctional tachycardia is a rapid rhythm originating from the AV node, causing palpitations and dizziness.</p>
+<p><b>Patient:</b> Adult with sudden rapid heartbeat episodes.</p>
+<p><b>Treatment:</b> Antiarrhythmic medications if needed.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Wandering Pacemaker (78 bpm)</h3>
+<img src="images/wandering_pacemaker.png">
+<audio controls>
+<source src="sounds/wandering_pacemaker.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Wandering atrial pacemaker shows changing P wave morphologies with varying PR intervals. Usually benign.</p>
+<p><b>Patient:</b> Adult with normal heart function.</p>
+<p><b>Treatment:</b> No treatment required.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>NSR with PVC (68 bpm)</h3>
+<img src="images/nsr_with_pvc.png">
+<audio controls>
+<source src="sounds/nsr_with_pvc.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Normal sinus rhythm with premature ventricular contractions (PVCs) shows occasional wide QRS complexes. Can cause palpitations.</p>
+<p><b>Patient:</b> Adult with occasional skipped beats.</p>
+<p><b>Treatment:</b> Usually no treatment required unless symptomatic.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Idioventricular (36 bpm)</h3>
+<img src="images/idioventricular.png">
+<audio controls>
+<source src="sounds/idioventricular.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Idioventricular rhythm is a slow ventricular rhythm, usually below 50 bpm, often seen after myocardial infarction.</p>
+<p><b>Patient:</b> Adult post-MI with bradycardia.</p>
+<p><b>Treatment:</b> Monitor and support; treat underlying cause.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Accelerated IVR (84 bpm)</h3>
+<img src="images/accelerated_ivr.png">
+<audio controls>
+<source src="sounds/accelerated_ivr.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Accelerated idioventricular rhythm is a ventricular rhythm faster than idioventricular, often post-infarction but usually benign.</p>
+<p><b>Patient:</b> Adult post-MI with rapid ventricular rhythm.</p>
+<p><b>Treatment:</b> Monitor; usually self-limited.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>VTach (210 bpm)</h3>
+<img src="images/vtach.png">
+<audio controls>
+<source src="sounds/vtach.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Ventricular tachycardia is a fast ventricular rhythm, potentially life-threatening. It may cause palpitations, dizziness, or syncope.</p>
+<p><b>Patient:</b> Adult with rapid heartbeat and syncope.</p>
+<p><b>Treatment:</b> Immediate medical attention; antiarrhythmics or cardioversion.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>VFib (0 bpm)</h3>
+<img src="images/vfib.png">
+<audio controls>
+<source src="sounds/vfib.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Ventricular fibrillation is a chaotic ventricular rhythm causing loss of cardiac output. It is a medical emergency.</p>
+<p><b>Patient:</b> Adult unconscious, pulseless.</p>
+<p><b>Treatment:</b> Immediate CPR and defibrillation.</p>
+</div>
+
+<div style="border:1px solid #444; padding:10px; margin-bottom:10px;">
+<h3>Paced Ventricular (80 bpm)</h3>
+<img src="images/paced_ventricular.png">
+<audio controls>
+<source src="sounds/paced_ventricular.wav" type="audio/wav">
+</audio>
+<p><b>Description:</b> Ventricular-paced rhythm shows pacemaker spikes before ventricular depolarization, indicating pacemaker activity.</p>
+<p><b>Patient:</b> Patient with implanted ventricular pacemaker.</p>
+<p><b>Treatment:</b> Regular pacemaker monitoring.</p>
+</div>
+
+</section>
+<section id="game">
+<h2>ECG Quiz Game</h2>
+<button id="start-btn" onclick="startGame()" style="padding:10px; font-size:16px;">Start Game</button>
+<div id="progress" style="height:20px; width:100%; background:#eee; margin:10px 0;">
+  <div id="progress-bar" style="height:100%; width:0%; background:#4caf50;"></div>
+</div>
+<p>Time left: <span id="timer">15</span> seconds</p>
+<div id="quiz-container"></div>
+<script>
+let pathologies_all = ['Sinus Rhythm', 'Sinus Bradycardia', 'Sinus Tachycardia', 'Sinus Arrythmia', 'Sinus Exit Block', 'Sinus Arrest', 'NSR with PAC', 'SVT', 'Atrial Fibrillation', 'Atrial Flutter', 'Paced Atrial', 'NSR with 1° AVB', '2° AVB Type I', '2° AVB Type II', '2° AVB 2:1', '3° AV Block', 'NSR with PJC', 'Junctional Rhythm', 'Accel Junctional', 'Junctional Tachy', 'Wandering Pacemaker', 'NSR with PVC', 'Idioventricular', 'Accelerated IVR', 'VTach', 'VFib', 'Paced Ventricular'];
+let pathologies = [];
+while(pathologies.length < 10){
+    let p = pathologies_all[Math.floor(Math.random()*pathologies_all.length)];
+    if(!pathologies.includes(p)) pathologies.push(p);
+}
+let current = 0; 
+let score = 0; 
+let timeLeft = 15; 
+let timer;
+let timerElem = document.getElementById('timer');
+let gameStarted = false;
+
+function startGame(){
+    if(gameStarted) return;
+    gameStarted = true;
+    document.getElementById('start-btn').style.display='none';
+    nextQuiz();
+}
+
+function startTimer() {
+    clearInterval(timer); 
+    timeLeft = 15; 
+    timerElem.innerText = timeLeft;
+    timer = setInterval(()=>{
+        if(timeLeft <= 0){
+            clearInterval(timer); 
+            feedback("Time's up!","red"); 
+            setTimeout(()=>{current++; nextQuiz();},1000);
+        } else { 
+            timerElem.innerText = timeLeft; 
+            timeLeft--; 
+        }
+    },1000);
+}
+
+function to_filename(name){ return name.toLowerCase().replace(/ /g,'_').replace(/°/g,'deg').replace(/\//g,'_');}
+function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];} return array;}
+function feedback(text,color){let feedbackElem=document.getElementById('feedback');feedbackElem.innerText=text;feedbackElem.style.color=color;}
+function nextQuiz(){
+    if(current >= pathologies.length){showResult(); return;}
+    startTimer();
+    let correct = pathologies[current];
+    let options = shuffle([correct].concat(shuffle(pathologies_all.filter(p=>p!=correct)).slice(0,3)));
+    let html = `<h3>Identify the rhythm</h3>
+<img src='images/${to_filename(correct)}.png' style="max-width:800px;"><br>
+<audio controls><source src='sounds/${to_filename(correct)}.wav' type='audio/wav'></audio><br>
+<div id="feedback" style="font-weight:bold; margin:5px 0;"></div>`;
+    options.forEach(o=>{html+=`<button style="padding:15px; margin:5px; font-size:16px;" onclick="checkAnswer(this,'${o}','${correct}')">${o}</button>`;});
+    document.getElementById('quiz-container').innerHTML = html;
+    document.getElementById('progress-bar').style.width = ((current)/pathologies.length*100)+"%";
+}
+
+function checkAnswer(btn,selected,correct){
+    clearInterval(timer);
+    if(selected==correct){ score++; btn.classList.add("correct"); feedback("✅ Correct!","green"); confetti();}
+    else{ btn.classList.add("wrong"); feedback("❌ Incorrect!","red"); shakeImage();}
+    setTimeout(()=>{current++; nextQuiz();},1000);
+}
+
+function showResult(){
+    document.getElementById('quiz-container').innerHTML = `<h3>Quiz finished!</h3><p>Your score: ${score} / ${pathologies.length}</p>`;
+    document.getElementById('progress-bar').style.width="100%";
+}
+
+function confetti(){
+    const body=document.body; for(let i=0;i<50;i++){
+        let conf=document.createElement('div'); conf.innerText="🎉"; conf.style.position="fixed"; conf.style.left=Math.random()*window.innerWidth+"px";
+        conf.style.top="-50px"; conf.style.fontSize=Math.random()*30+15+"px"; conf.style.zIndex=9999; body.appendChild(conf);
+        let falling=setInterval(()=>{let top=parseInt(conf.style.top); if(top>window.innerHeight){ body.removeChild(conf); clearInterval(falling);} else conf.style.top=top+5+"px";},20);
+    }
+}
+
+function shakeImage(){ 
+    const img=document.querySelector('#quiz-container img'); 
+    let pos=0,dir=5,count=0;
+    let shake=setInterval(()=>{img.style.transform=`translateX(${dir}px)`; dir*=-1; count++; if(count>5){clearInterval(shake); img.style.transform="";}},50);
+}
+
+function show(section){document.querySelectorAll('section').forEach(s=>s.classList.remove('active')); document.getElementById(section).classList.add('active');}
+</script>
+</section>
+</body>
+</html>
